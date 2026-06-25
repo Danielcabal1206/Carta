@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para Sara ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffe8f1,#fff5f8,#f8e8ff);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    text-align:center;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:4rem;
+    color:#d96c95;
+}
+
+.subtitle{
+    color:#8b6b7a;
+    margin-bottom:30px;
+}
+
+.box-wrapper{
+    position:relative;
+    margin:50px auto;
+    width:220px;
+    height:220px;
+}
+
+.box{
+    position:absolute;
+    bottom:0;
+    width:220px;
+    height:140px;
+    background:#f3a6c2;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.lid{
+    position:absolute;
+    width:220px;
+    height:40px;
+    background:#e589b0;
+    top:-20px;
+    left:0;
+    border-radius:12px;
+    transform-origin:bottom;
+    transition:.8s;
+}
+
+.box.open .lid{
+    transform:rotateX(170deg);
+}
+
+.birds{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.bird{
+    position:absolute;
+    font-size:40px;
+    opacity:0;
+}
+
+.box.open .bird{
+    animation:fly 4s forwards;
+}
+
+.b1{left:30px;}
+.b2{left:90px;}
+.b3{left:150px;}
+.b4{left:60px;}
+
+.b1{animation-delay:.1s;}
+.b2{animation-delay:.4s;}
+.b3{animation-delay:.7s;}
+.b4{animation-delay:1s;}
+
+@keyframes fly{
+    0%{
+        opacity:1;
+        transform:translateY(40px) scale(.5);
+    }
+    100%{
+        opacity:0;
+        transform:translateY(-280px)
+                   translateX(calc(-100px + 200px * var(--r)))
+                   scale(1.5);
+    }
+}
+
+.letter{
+    margin-top:60px;
+    background:white;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+}
+
+.letter.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.letter h2{
+    color:#d96c95;
+    margin-bottom:20px;
+}
+
+.message{
+    min-height:250px;
+    text-align:left;
+    line-height:1.9;
+    color:#555;
+    font-size:1.05rem;
+}
+
+.placeholder{
+    color:#999;
+    font-style:italic;
+}
+
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:#ff7aa8;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <h1>Carta para Sara</h1>
+    <p class="subtitle">
+        Una pequeña carta hecha con amor ❤️
+    </p>
+
+    <div class="box-wrapper">
+
+        <div class="birds">
+            <div class="bird b1" style="--r:0.1">🕊️</div>
+            <div class="bird b2" style="--r:0.8">🕊️</div>
+            <div class="bird b3" style="--r:0.3">🕊️</div>
+            <div class="bird b4" style="--r:0.9">🕊️</div>
+        </div>
+
+        <div class="box" id="giftBox">
+            <div class="lid"></div>
+        </div>
+
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>Para Sara ❤️</h2>
+
+        <div class="message">
+
+            <p class="placeholder">
+                Veo magia en tu actuar, pero no hablo de como te pusiste esos jeanes o "si como camina cocina" digo , que hermoso lo que intentas y logras hacer en la vida de los demas, no solo hablo por mi , pero se que haces sentir a tu familia orgullosa siempre das tu mejor esfuerzo y te preocupas por escuchar de verdad a los demas, no solo intentas, logras , genuinamente logras lo que te propones y con creces, siempre escribo hablandote de amor y aqui lo hay pero por encima de todo admiracion, no de tus atributos que siempre hay espacio a mencion, pero definitivamente al ser humano a la increible persona que eres, temprano para hablar de la madre de mis hijos pero justo a tiempo para que seas mi compañera de vida, pero romance a un lado, gracias es genuinamente gracias, por hacerme ese espacio en tu vida y ser quien eres apesar de la adversidad, eres una persona fantastica y coexistir contigo es impresionante
+Te amo
+            </p>
+
+          
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const box = document.getElementById("giftBox");
+const letter = document.getElementById("letter");
+
+box.addEventListener("click", () => {
+    box.classList.add("open");
+
+    setTimeout(()=>{
+        letter.classList.add("show");
+        letter.scrollIntoView({
+            behavior:"smooth"
+        });
+    },800);
+});
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (10+Math.random()*25)+"px";
+
+    document.querySelector(".hearts").appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
